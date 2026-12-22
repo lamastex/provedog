@@ -1,0 +1,10 @@
+ProveDog
+Copyright 2026 The ProveDog Authors (see AUTHORS)
+Developed by Raazesh Sainudiin with the support of VakeWorks AB.
+
+This distribution includes vendored third-party material that carries its
+own license and notice, listed below by its directory under this tree:
+
+  ProveDog/ProveDog/Vendor/Scott1964/
+    Vendored from catskillsresearch/scott1964. See its own LICENSE and
+    NOTICE.upstream in that directory for the upstream authors and terms.

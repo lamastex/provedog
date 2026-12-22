@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: ProveDog
+abstract: >-
+  A Lean 4 library of machine-checked mathematics on Mathlib: regular pavings and their exact arithmetic, the L1
+  minimum-distance estimator, VC and Glivenko-Cantelli results, PRAM and abstract-machine cost models, and the
+  certified core of the IAS Book. The contributors are listed in the file AUTHORS.
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+authors:
+  - name: "The ProveDog Authors"
+repository-code: "https://git.vake.works/lamastex/provedog"
+url: "https://git.vake.works/lamastex/provedog/src/tag/v0.1.0"
+references:
+  - type: book
+    title: "ScaDaMaLe: Scalable Data Science and Distributed Machine Learning"
+    url: "https://vake.works/books/ScaDaMaLe/"
+    authors:
+      - family-names: Sainudiin
+        given-names: Raazesh
+    notes: "The book that introduces and motivates ProveDog."
+repository: "https://github.com/lamastex/provedog"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - density estimation
+  - regular pavings

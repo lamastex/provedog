@@ -1,0 +1,89 @@
+name = "provedog"
+version = "0.1.0"
+keywords = ["math", "provedog"]
+defaultTargets = ["ProveDog"]
+
+# The ProveDog release: its own lake project on Lean and Mathlib v4.36.0.
+# Mathlib is an UNSCOPED git require at a pinned rev (mathlib4's v4.36.0 tag), so `lake update` makes no
+# Reservoir lookup. The URL is the canonical upstream one; a build may map it to a mirror with git insteadOf.
+# allowNonModules is not set: the build does not need it.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Three layers, one module path: ProveDogDefs (definitions only, trusted, imported by both sides), ProveDog (the
+# proofs; the default target, what `lake check` checks and the books build from) and ProveDogStatements (the
+# theorems with `sorry` bodies, comparator's challenge side). ProveDogStatements is NOT a default target and is never
+# built by `lake build` or checked by `lake check`: `sorryAx` is not a standard axiom. It is built only by name
+# (`lake build ProveDogStatements`) to show that every statement elaborates.
+
+# autoImplicit and relaxedAutoImplicit are OFF on the two trusted layers (Defs and Statements): an unbound name in a
+# signature is then an error, never a silently auto-bound implicit, so "the Statements module builds" means every
+# name in every statement resolves. The proof layer keeps Lean's defaults: its statements are compared against the
+# Statements layer, not trusted.
+
+[[lean_lib]]
+name = "ProveDogDefs"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "ProveDog"
+
+[[lean_lib]]
+name = "ProveDogStatements"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+# ProveDogIndependent: formal statements written by an independent formaliser that saw only the prose. Its modules
+# import ONLY Mathlib, never ProveDog*, so an import-closure check can show it. Like ProveDogStatements it is not a
+# default target and never in the release root: it is built only by name, and it never ships in the student package.
+
+[[lean_lib]]
+name = "ProveDogIndependent"
+
+# ProveDogEquiv: equivalence proofs between our formal statements and the independent ones. Its modules import
+# ProveDogDefs, ProveDogStatements, ProveDogIndependent and Mathlib, NEVER ProveDog (the proofs), so the closure
+# check can show that no proof-library declaration is in a proof's constant closure. Not a default target, never in
+# the release root: built only by name, and never shipped in the student package.
+
+[[lean_lib]]
+name = "ProveDogEquiv"
+
+# The three layers of the L1-MDE paper's closure, as three libraries of their own, none a default target: each root
+# file imports its layer's modules, so `lake build ProveDog` and the student package stay unchanged.
+
+[[lean_lib]]
+name = "ProveDogDefsJRSSB"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "ProveDogStatementsJRSSB"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "ProveDogJRSSB"
+
+# The three layers of the IAS Book's closure (the ias-seed release slice), as three libraries of their own, none a
+# default target, the JRSSB way: each root file imports its layer's modules, so `lake build ProveDog` and the
+# student package stay unchanged.
+
+[[lean_lib]]
+name = "ProveDogDefsIAS"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "ProveDogStatementsIAS"
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "ProveDogIAS"
+
+# The Lean vector writer of the L1MDE spines: from L1 up, Lean C
+# writes the shared vectors. Not a default target: built and run only by name,
+# `lake build vectorwriter`, `lake exe vectorwriter <out dir>`; its root imports the writer module, whose golden check
+# (every committed L0 file re-rendered byte for byte) runs when that module builds.
+
+[[lean_exe]]
+name = "vectorwriter"
+root = "VectorWriter"
