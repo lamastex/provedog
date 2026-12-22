@@ -143,6 +143,38 @@ lake exe cache get
 lake build
 ```
 
+## Use the ready-built image
+
+A container image on Docker Hub holds Lean v4.36.0, Mathlib at the pinned commit and this release with its libraries
+already compiled, so nothing needs to be downloaded or built before you start:
+
+```sh
+docker pull lamastex/provedog:v0.1.0
+docker run --rm -it lamastex/provedog:v0.1.0 lake build      # completes at once: everything is built
+docker run --rm -it lamastex/provedog:v0.1.0 bash             # explore the sources in /work
+```
+
+To pin the exact image, pull it by its digest:
+`docker pull lamastex/provedog@sha256:a02e2c231ef620ae33d6b8874b6fbc7f59350f206e7f3348004682c34e7dff69`.
+
+Use it as the base of your own image and work in `/work`:
+
+```dockerfile
+FROM lamastex/provedog:v0.1.0
+COPY MyProofs.lean /work/
+```
+
+The image is built from the `Dockerfile` in this repository, so it can be checked and rebuilt by anyone. It takes the
+Lean toolchain and Mathlib's compiled packages from a public toolchain image pinned by digest, copies this
+repository's files by name, and builds every library offline. To rebuild it from a checkout of the tag:
+
+```sh
+docker build --build-arg REVISION=$(git rev-parse HEAD) -t provedog:v0.1.0 .
+```
+
+The libraries `ProveDogIndependent` and `ProveDogEquiv` are not built in the image: v0.1.0 has no root file for
+either, so neither builds by name. This will be fixed in a later release.
+
 ## Using ProveDog from another project
 
 ```toml
